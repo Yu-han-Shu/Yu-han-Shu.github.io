@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Yuhan Shu, Nanjing University undergraduate. My current research interests are world models, robot-use agents (RUA), and AI agents.">
-  <meta name="theme-color" content="#181824">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Yuhan Shu | World Models &amp; Agents">
   <meta property="og:description" content="World models, robot-use agents (RUA), and AI agents. Research and side projects by Yuhan Shu.">
-  <meta property="og:image" content="https://yu-han-shu.github.io/assets/push-t-study.webp">
-  <meta property="og:image:alt" content="Concept illustration of a Push-T manipulation task">
+  <meta property="og:image" content="https://yu-han-shu.github.io/assets/robot-study.webp">
+  <meta property="og:image:alt" content="Illustrated robot arm and its predicted manipulation trajectory">
   <meta property="og:url" content="https://yu-han-shu.github.io/">
   <link rel="canonical" href="https://yu-han-shu.github.io/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=20261202-studio">
+  <link rel="stylesheet" href="styles.css?v=20261202-motion">
+  <script src="study.js?v=20261202-motion" defer></script>
   <title>Yuhan Shu | World Models &amp; Agents</title>
 </head>
 <body>
@@ -35,18 +36,29 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner shell">
         <div class="hero-copy">
-          <p class="eyebrow"><img src="assets/nju-logo.png" width="254" height="79" alt="Nanjing University"> <span>Geographical Sciences</span></p>
+          <p class="eyebrow"><img src="assets/nju-logo.png" width="254" height="79" alt="Nanjing University"><span>AI research</span></p>
           <h1 id="hero-title">Yuhan Shu <span lang="zh-Hans">束宇涵</span></h1>
-          <p class="lede">I’m an undergraduate studying <strong>world models</strong>, <strong>robot-use agents (RUA)</strong>, and <strong>AI agents</strong>.</p>
-          <p class="intro-note">I’m interested in how an agent predicts the outcome of an action and uses feedback to decide what to do next.</p>
+          <p class="lede">I study <strong>world models</strong>, <strong>robot-use agents (RUA)</strong>, and <strong>AI agents</strong> as an undergraduate at Nanjing University.</p>
+          <p class="intro-note">How can an agent anticipate the effect of an action, then use what it observes to choose its next move?</p>
           <div class="hero-links">
             <a class="button" href="#research">Explore research</a>
             <a class="hero-contact" href="mailto:yuhanshu@smail.nju.edu.cn">Get in touch</a>
           </div>
         </div>
-        <figure class="hero-art">
-          <img src="assets/push-t-study.webp" width="1280" height="960" alt="Concept illustration of a pusher moving a T-shaped block toward a target pose" fetchpriority="high">
-          <figcaption>Push-T <span>Manipulation task illustration</span></figcaption>
+        <figure class="hero-art" aria-labelledby="diagram-title">
+          <figcaption id="diagram-title">Planning a reach <span>Concept illustration</span></figcaption>
+          <div class="diagram-frame">
+            <img src="assets/robot-study.webp" width="1200" height="720" alt="An articulated arm, a cube, and candidate poses along a pick-and-place trajectory">
+            <canvas id="arm-study" width="650" height="390" aria-hidden="true"></canvas>
+          </div>
+          <div class="diagram-controls" hidden>
+            <div class="phase-buttons" role="group" aria-label="Illustration phase">
+              <button type="button" data-phase="0">Observe</button>
+              <button type="button" data-phase="1">Predict</button>
+              <button type="button" data-phase="2">Act</button>
+            </div>
+            <button class="playback" type="button">Play</button>
+          </div>
         </figure>
         <ul class="hero-affiliations" aria-label="Research, membership and selection">
           <li><strong>NJU LAMDA</strong><span>Faculty-mentored undergraduate research</span></li>
@@ -60,18 +72,21 @@
       <h2 id="research-title"><span id="interests">Selected research</span></h2>
       <div class="research-grid">
         <article id="world-models" class="research-card">
+          <div class="card-art"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="assets/model-study-motion.webp"><img src="assets/model-study.webp" width="680" height="210" alt="" loading="lazy"></picture></div>
           <p class="topic">World models</p>
           <h3>LeWorldModel</h3>
           <p>I run reproduction experiments on planning from pixels, including the Push-T manipulation task. I also studied IRIS and Causal-JEPA with <strong>Tianzuo Wang (NJU LAMDA)</strong>.</p>
           <a class="text-link" href="https://arxiv.org/abs/2603.19312">LeWorldModel paper</a>
         </article>
         <article id="rua" class="research-card">
+          <div class="card-art"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="assets/grasp-study-motion.webp"><img src="assets/grasp-study.webp" width="680" height="210" alt="" loading="lazy"></picture></div>
           <p class="topic">Robot-use agents (RUA)</p>
           <h3>RoboDojo</h3>
           <p>How can an agent tell whether a grasp worked and choose its next move? I’m interested in how robot-use agents combine visual feedback with code to solve manipulation tasks in environments such as RoboDojo.</p>
           <a class="text-link" href="https://arxiv.org/abs/2611.01560">Robot-use agents paper</a>
         </article>
         <article id="agents" class="research-card">
+          <div class="card-art"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="assets/reasoning-study-motion.webp"><img src="assets/reasoning-study.webp" width="680" height="210" alt="" loading="lazy"></picture></div>
           <p class="topic">AI agents</p>
           <h3>MathAgent</h3>
           <p>I built a solver–verifier prototype with symbolic math tools. In my work with <strong>Lanzhe Guo (NJU LAMDA)</strong>, I evaluate how models select answers and allocate additional inference compute.</p>
