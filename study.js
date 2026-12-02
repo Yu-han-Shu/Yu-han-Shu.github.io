@@ -7,6 +7,7 @@
   const controls = figure.querySelector('.diagram-controls');
   const buttons = [...controls.querySelectorAll('[data-phase]')];
   const playback = controls.querySelector('.playback');
+  const progress = figure.querySelector('.diagram-progress');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = 7900;
   const add = (a, b) => a.map((v, i) => v + b[i]);
@@ -27,7 +28,8 @@
   const violet = [145, 104, 194], steel = [214, 210, 226], ink = [89, 69, 109];
   const objectColor = [211, 142, 88];
   let faces = [];
-  let time = motion.matches ? .48 : 0;
+  let time = motion.matches ? .44 : 0;
+  let returning = false;
   let playing = !motion.matches;
   let visible = false, frame = 0, previousTime = null, lastPaint = 0, selected = -1;
 
@@ -81,9 +83,9 @@
     extrude(ring,[0,0,h],color);
   }
 
-  function armPose(t) {
+  function armPose(t, lift = 0) {
     const point = mix(start,goal,t);
-    point[2] += 82*Math.sin(Math.PI*t);
+    point[2] += 82*Math.sin(Math.PI*t) + lift;
     const wrist = add(point,[0,0,55]);
     const delta = sub(wrist,shoulder);
     const rho = Math.hypot(delta[0],delta[1]);
@@ -110,7 +112,7 @@
     cylinder(p(width+4.4),p(width+6.3),radius*.23,ink,16);
   }
 
-  function drawArm(pose) {
+  function drawArm(pose, opening) {
     const {point,wrist,elbow,side}=pose;
     const base = [-44,0,0];
     cylinder(base,add(base,[0,0,8]),50,ink,48);
@@ -130,7 +132,7 @@
     joint(wrist,side,13,12);
     cylinder(add(point,[0,0,35]),add(point,[0,0,51]),9,ink,20);
     box(add(point,[0,0,28]),20,8,9,steel);
-    for (const dx of [-17,17]) box(add(point,[dx,0,-2]),3,5,32,ink);
+    for (const side of [-1,1]) box(add(point,[side*(16+6*opening),0,-2]),3,5,32,ink);
   }
 
   function label(point,dx,dy,text) {
@@ -150,10 +152,16 @@
     ctx.clearRect(0,0,650,390);
     for(let x=-120;x<=340;x+=20) line([[x,-125,0],[x,145,0]],'#e4deec',.85);
     for(let y=-125;y<=145;y+=20) line([[-120,y,0],[340,y,0]],'#e4deec',.85);
-    const phase=time<.22?0:time<.53?1:2;
-    const t=ease(clamp((time-.53)/.42));
-    const pose=armPose(t);
-    const reveal=clamp((time-.22)/.23);
+    const phase = time < .22 ? 0 : time < .47 ? 1 : 2;
+    // Alternate destinations so both the arm and the block stay in place at the loop boundary.
+    const travel = ease(clamp((time - .47) / .40));
+    const position = returning ? 1 - travel : travel;
+    const opening = 1 - ease(clamp((time - .12) / .10)) + ease(clamp((time - .87) / .06));
+    const lift = 12 * (1 - ease(clamp(time / .12)) + ease(clamp((time - .93) / .07)));
+    const pose = armPose(position, lift);
+    const destination = returning ? start : goal;
+    const reveal = ease(clamp((time - .22) / .22));
+    const guideOpacity = 1 - ease(clamp((time - .74) / .22));
     ctx.save();
     const [shadowX,shadowY]=project([-20,6,0]);
     const shadow=ctx.createRadialGradient(shadowX,shadowY,0,shadowX,shadowY,89);
@@ -161,13 +169,17 @@
     ctx.fillStyle=shadow;
     ctx.fillRect(shadowX-100,shadowY-65,200,130);ctx.restore();
     const corners=[[-21,-21],[21,-21],[21,21],[-21,21],[-21,-21]];
-    line(corners.map(([x,y])=>[goal[0]+x,goal[1]+y,1]),'#9274ac',1.8,[4,3]);
-    if(reveal>0) {
-      const arc=Array.from({length:41},(_,i)=>armPose(i/40*reveal).point);
+    for (const station of [start, goal]) {
+      line(corners.map(([x,y])=>[station[0]+x,station[1]+y,1]),'#b9a7c6',1.4,[4,3]);
+    }
+    if(reveal>0 && guideOpacity>0) {
+      ctx.save();
+      ctx.globalAlpha=guideOpacity;
+      const arc=Array.from({length:41},(_,i)=>armPose(returning ? 1-i/40*reveal : i/40*reveal).point);
       line(arc,'#9568b3',2,[4,4]);
       for(const f of [.48,1]) {
-        const ghost=armPose(f);
-        ctx.save();ctx.globalAlpha=.62*reveal;
+        const ghost=armPose(returning ? 1-f : f);
+        ctx.save();ctx.globalAlpha=.62*reveal*guideOpacity;
         line([shoulder,ghost.elbow,ghost.wrist,ghost.point],'#b4a0c9',2,[5,4]);
         for(const j of [ghost.elbow,ghost.wrist]) {
           const [x,y]=project(j);ctx.beginPath();ctx.arc(x,y,4.2,0,2*Math.PI);
@@ -175,23 +187,24 @@
         }
         ctx.restore();
       }
+      ctx.restore();
     }
     faces=[];
-    const cubeFloor=add(pose.point,[0,0,-20]);
+    const cubeFloor=add(pose.point,[0,0,-20-lift]);
     box(cubeFloor,13,13,26,objectColor);
-    drawArm(pose);
+    drawArm(pose, opening);
     faces.sort((a,b)=>a.depth-b.depth);
     for(const f of faces) {
       path(f.points.map(project),true);
       ctx.fillStyle=f.fill;ctx.fill();ctx.strokeStyle=f.fill;ctx.lineWidth=.45;ctx.stroke();
     }
-    label(goal,19,26,'Goal');
-    if(phase===1) label(armPose(.48).elbow,19,-22,'Candidate pose');
+    label(destination,19,26,'Goal');
+    if(phase===1) label(armPose(returning ? .52 : .48).elbow,19,-22,'Candidate pose');
     if(phase!==selected) {
       buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(phase===i)));
       selected=phase;
     }
-    playback.textContent=playing?'Pause':time>=1?'Replay':'Play';
+    progress.style.transform = 'scaleX(' + time + ')';
   }
 
   function resize() {
@@ -202,26 +215,29 @@
 
   function tick(now) {
     frame=0;
-    if(previousTime!==null) time=Math.min(1,time+(now-previousTime)/duration);
+    if(previousTime!==null) {
+      const elapsed = time + (now-previousTime)/duration;
+      if (Math.floor(elapsed) % 2) returning = !returning;
+      time = elapsed % 1;
+    }
     previousTime=now;
-    if(time===1) playing=false;
-    if(now-lastPaint>=32 || !playing) {draw();lastPaint=now;}
+    if(now-lastPaint>=32) {draw();lastPaint=now;}
     if(playing && visible && !document.hidden) frame=requestAnimationFrame(tick);
   }
   function sync() {
     cancelAnimationFrame(frame);frame=0;previousTime=null;
+    playback.textContent=playing?'Pause':'Play';
     draw();
     if(playing && visible && !document.hidden) frame=requestAnimationFrame(tick);
   }
   buttons.forEach((button,i)=>button.addEventListener('click',()=>{
-    playing=false;time=[.12,.51,.93][i];sync();
+    playing=false;time=[.12,.44,.72][i];sync();
   }));
   playback.addEventListener('click',()=>{
-    if(time>=1)time=0;
     playing=!playing;sync();
   });
   motion.addEventListener('change',()=>{
-    if(motion.matches) {playing=false;time=.51;sync();}
+    if(motion.matches) {playing=false;time=.44;sync();}
   });
   document.addEventListener('visibilitychange',sync);
   new ResizeObserver(resize).observe(canvas);
@@ -230,3 +246,16 @@
   figure.classList.add('is-interactive');
   resize();
 })();
+
+// Play each entrance once. Content remains visible without scripting or animation support.
+if ('IntersectionObserver' in window) {
+  const entrances = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in-view');
+      entrances.unobserve(entry.target);
+    }
+  }, {threshold: .08});
+  document.querySelectorAll('main h2, .record-content, .research-card, .project-row, .quant-figure, .honors li')
+    .forEach(element => entrances.observe(element));
+}
