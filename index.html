@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Yuhan Shu, Nanjing University undergraduate. My current research interests are world models, robot-use agents (RUA), and AI agents.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#15102a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Yuhan Shu | World Models &amp; Agents">
   <meta property="og:description" content="World models, robot-use agents (RUA), and AI agents. Research and side projects by Yuhan Shu.">
@@ -13,22 +13,24 @@
   <meta property="og:url" content="https://yu-han-shu.github.io/">
   <link rel="canonical" href="https://yu-han-shu.github.io/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="preload" href="assets/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=studies-2">
-  <script src="study.js?v=studies-2" defer></script>
-  <script src="updates.js?v=studies-2" defer></script>
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=rollouts-1">
+  <script src="hero.js?v=rollouts-1" defer></script>
+  <script src="study.js?v=rollouts-1" defer></script>
+  <script src="updates.js?v=rollouts-1" defer></script>
   <title>Yuhan Shu | World Models &amp; Agents</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
+
+  <header class="site-header" data-tone="dark">
     <div class="nav shell">
-      <a class="brand" href="#top" aria-label="Yuhan Shu home"><span class="brand-monogram" aria-hidden="true">YS</span> Yuhan Shu</a>
-      <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>Menu <i aria-hidden="true"></i></button>
+      <a class="brand" href="#top" aria-label="Yuhan Shu home"><span class="brand-mark" aria-hidden="true">YS</span><span class="brand-name">Yuhan Shu</span></a>
+      <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>Menu</button>
       <nav id="primary-nav" aria-label="Primary navigation">
+        <a href="#research">Research</a>
         <a href="#internship">Experience</a>
         <a href="#publication">Publication</a>
-        <a href="#research">Research</a>
         <a href="#quant">Quant</a>
         <a href="#work">Projects</a>
         <a href="#contact">Contact</a>
@@ -39,21 +41,74 @@
 
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
+      <canvas class="rollout-field" aria-hidden="true"></canvas>
       <div class="hero-inner shell">
         <div class="hero-copy">
-          <p class="eyebrow"><img src="assets/nju-logo.png" width="254" height="79" alt="Nanjing University"><span>AI research</span></p>
-          <h1 id="hero-title">Yuhan <em>Shu</em> <span lang="zh-Hans">束宇涵</span></h1>
-          <p class="lede">I study <strong>world models</strong>, <strong>robot-use agents (RUA)</strong>, and <strong>AI agents</strong> as an undergraduate at Nanjing University.</p>
+          <img class="hero-nju" src="assets/nju-logo.png" width="254" height="79" alt="Nanjing University">
+          <h1 id="hero-title"><span class="hero-name">Yuhan Shu</span> <span class="hero-cjk" lang="zh-Hans">束宇涵</span></h1>
+          <p class="lede">I study world models, robot-use agents (RUA), and AI agents as an undergraduate at Nanjing University.</p>
           <p class="intro-note">How can an agent anticipate the effect of an action, then use what it observes to choose its next move?</p>
           <div class="hero-links">
             <a class="button" href="#research">Explore research</a>
-            <a class="hero-contact" href="mailto:yuhanshu@smail.nju.edu.cn">Get in touch</a>
+            <a class="button button-quiet" href="mailto:yuhanshu@smail.nju.edu.cn">Get in touch</a>
           </div>
+        </div>
+        <p class="rollout-caption" hidden><span class="rollout-hint">Move your pointer to set the goal.</span> <span class="rollout-stats" aria-hidden="true"></span></p>
+      </div>
+      <ul class="hero-affiliations shell" aria-label="Research, membership and selection">
+        <li><strong>NJU LAMDA</strong><span>Faculty-mentored undergraduate research</span></li>
+        <li><strong>IEEE</strong><span>Student Member</span></li>
+        <li><strong>CCF</strong><span>Graphics Rising Star Summer Camp</span></li>
+        <li><strong>CUMCM 2026</strong><span>Jiangsu Provincial First Prize</span></li>
+      </ul>
+    </section>
+
+    <section class="updates-band" aria-labelledby="updates-title">
+      <div class="updates-inner shell">
+        <h2 id="updates-title">Recently on GitHub</h2>
+        <ul class="updates-list">
+          <li data-repo="WorldGuard"><a href="https://github.com/Yu-han-Shu/WorldGuard"><strong>WorldGuard</strong><span class="update-note">Navigation replay and recovery</span></a><time datetime="2026-10-15">15 Oct 2026</time></li>
+          <li data-repo="quant-factor-research-lab"><a href="https://github.com/Yu-han-Shu/quant-factor-research-lab"><strong>Quant Factor Research Lab</strong><span class="update-note">Factor mining and validation</span></a><time datetime="2026-06-24">24 Jun 2026</time></li>
+          <li data-repo="mathagent_demo"><a href="https://github.com/Yu-han-Shu/mathagent_demo"><strong>MathAgent</strong><span class="update-note">Symbolic reasoning prototype</span></a><time datetime="2026-05-17">17 May 2026</time></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="research" class="section research shell" aria-labelledby="research-title">
+      <div class="section-head">
+        <h2 id="research-title"><span id="interests">Research</span></h2>
+        <p>Three threads around one question: what an agent expects to happen, and how it checks what actually did.</p>
+      </div>
+
+      <article id="world-models" class="study lead-study">
+        <div class="push-visual">
+          <img src="assets/push-t-study.webp" width="1280" height="960" alt="Push-T illustration with a round pusher, a T-shaped block and its outlined target pose" loading="lazy">
+          <div class="push-map" aria-hidden="true"><i class="target-t"></i><i class="moving-t"></i><i class="push-dot"></i></div>
+          <span class="visual-caption">Push-T planning sketch</span>
+        </div>
+        <div class="study-copy">
+          <p class="topic">World models</p>
+          <h3>LeWorldModel</h3>
+          <p>I study how a model can plan a push from pixels. In the Push-T task, a round pusher has to bring a T-shaped block into a target pose. My reproduction experiments use LeWorldModel. I also studied IRIS and Causal-JEPA with <strong>Tianzuo Wang (NJU LAMDA)</strong>.</p>
+          <div class="study-actions">
+            <a class="text-link" href="https://arxiv.org/abs/2603.19312">LeWorldModel paper</a>
+            <button class="study-replay" type="button" hidden aria-label="Replay the Push-T planning sketch">Replay sketch</button>
+          </div>
+        </div>
+      </article>
+
+      <article id="rua" class="study arm-study">
+        <div class="study-copy">
+          <p class="topic">Robot-use agents (RUA)</p>
+          <h3>RoboDojo</h3>
+          <p>How can an agent tell whether a grasp worked and choose its next move? I’m interested in how robot-use agents combine visual feedback with code to solve manipulation tasks in environments such as RoboDojo.</p>
+          <div class="sequence grasp-sequence" aria-label="Illustrated grasp sequence: localize, close, check"><span>Localize</span><i></i><span>Close</span><i></i><span>Check grip</span></div>
+          <a class="text-link" href="https://arxiv.org/abs/2611.01560">Robot-use agents paper</a>
         </div>
         <figure class="hero-art" aria-labelledby="diagram-title">
           <figcaption id="diagram-title">Planning a reach <span>Concept illustration</span></figcaption>
           <div class="diagram-frame">
-            <img src="assets/robot-study.webp" width="1200" height="720" alt="An articulated arm, a cube, and candidate poses along a pick-and-place trajectory">
+            <img src="assets/robot-study.webp" width="1200" height="720" alt="An articulated arm, a cube, and candidate poses along a pick-and-place trajectory" loading="lazy">
             <canvas id="arm-study" width="650" height="390" aria-hidden="true"></canvas>
             <span class="diagram-progress" aria-hidden="true"></span>
           </div>
@@ -67,119 +122,79 @@
             <button class="playback" type="button">Play</button>
           </div>
         </figure>
-        <ul class="hero-affiliations" aria-label="Research, membership and selection">
-          <li><strong>NJU LAMDA</strong><span>Faculty-mentored undergraduate research</span></li>
-          <li><strong>IEEE</strong><span>Student Member</span></li>
-          <li><strong>CCF</strong><span>Selected for the Graphics Rising Star Summer Camp</span></li>
-        </ul>
-      </div>
-    </section>
+      </article>
 
-    <aside class="updates-band" aria-labelledby="updates-title">
-      <div class="updates-inner shell">
-        <h2 id="updates-title">Project updates</h2>
-        <ul class="updates-list" aria-label="Latest repository activity">
-          <li data-repo="WorldGuard"><time datetime="2026-10-15">15 Oct 2026</time><a href="https://github.com/Yu-han-Shu/WorldGuard">WorldGuard <span>Navigation replay and recovery</span></a></li>
-          <li data-repo="quant-factor-research-lab"><time datetime="2026-06-24">24 Jun 2026</time><a href="https://github.com/Yu-han-Shu/quant-factor-research-lab">Quant Factor Research Lab <span>Factor mining and validation</span></a></li>
-          <li data-repo="mathagent_demo"><time datetime="2026-05-17">17 May 2026</time><a href="https://github.com/Yu-han-Shu/mathagent_demo">MathAgent <span>Symbolic reasoning prototype</span></a></li>
-        </ul>
-        <div class="update-controls" hidden>
-          <button type="button" data-update="prev" aria-label="Previous project update">←</button>
-          <button type="button" data-update="play">Pause</button>
-          <button type="button" data-update="next" aria-label="Next project update">→</button>
-        </div>
-      </div>
-    </aside>
-
-    <div class="shell">
-      <section id="internship" class="record-section" aria-labelledby="internship-title">
-        <h2 id="internship-title">Industry <em>experience</em></h2>
-        <div class="record-content">
-          <img class="employer-logo" src="assets/runlan.webp" width="360" height="87" alt="Runlan Times" loading="lazy">
-          <h3 class="employer-title">Jiangsu Runlan Times New Energy Technology Co., Ltd.</h3>
-          <p class="chinese-name" lang="zh-Hans">江苏润岚时代新能源科技有限公司</p>
-          <p class="record-meta">Software &amp; Industry Data Intern · Summer 2026</p>
-          <p>I helped build an industry intelligence platform with source collection, human review, and full-text search. I also developed onboarding and request posting for a WeChat mini-program.</p>
-          <a class="partner-line" href="https://www.niit.edu.cn/04/20/c5809a66592/page.htm">
-            <img src="assets/catl.svg" width="210" height="22" alt="CATL" loading="lazy">
-            <span>Runlan provides aftermarket services for CATL’s battery business.<small lang="zh-Hans">公司业务 · 宁德时代新能源后市场服务</small></span>
-          </a>
-        </div>
-      </section>
-      <section id="publication" class="record-section" aria-labelledby="publication-title">
-        <div class="paper-heading">
-          <h2 id="publication-title">Publication</h2>
-          <img class="paper-thumbnail" src="assets/physics-reprint.webp" width="700" height="283" alt="Masthead, Chinese title and byline from the August 2024 reprint" loading="lazy">
-        </div>
-        <div class="record-content">
-          <p class="topic">Physics education · Title translated from Chinese</p>
-          <h3 class="paper-title">Interdisciplinary Inquiry-Based Learning for Early Talent Development: A Case Study of Displacement–Time Relations in Uniformly Accelerated Motion</h3>
-          <p class="author-line">Xiaotao Xu <span lang="zh-Hans">许小涛</span> and <strong>Yuhan Shu <span lang="zh-Hans">束宇涵</span></strong></p>
-          <p>I used Python to model uniformly accelerated motion and visualize how displacement changes with time.</p>
-          <p class="citation-line"><b>Original</b> <cite>Middle School Physics <span lang="zh-Hans">（中学物理）</span></cite>, 2024, no. 11, pp. 6–8.</p>
-          <p class="citation-line"><b>Full reprint</b> Renmin University of China, <cite>High School Education: Physics Teaching and Learning</cite>, 2024, no. 8, pp. 14–16.</p>
-          <details class="citation-details"><summary>Chinese title &amp; library record</summary>
-            <p lang="zh-Hans">跨学科研究性学习：“拔创人才”前置培养的有效路径——以“匀变速直线运动的位移与时间的关系”为例</p>
-            <a class="text-link" href="https://www.nygz.xhedu.sh.cn/site/site3/detail/31203_cb7eeed9-cdcd-4fa7-9c17-8f0dab69eb0e.html#:~:text=%E8%B7%A8%E5%AD%A6%E7%A7%91%E7%A0%94%E7%A9%B6%E6%80%A7%E5%AD%A6%E4%B9%A0">View the public reprint index</a>
-          </details>
-        </div>
-      </section>
-    </div>
-
-    <section id="research" class="section shell" aria-labelledby="research-title">
-      <h2 id="research-title"><span id="interests">Selected <em>research</em></span></h2>
-      <div class="research-grid">
-        <article id="world-models" class="research-card lead-study">
-          <div class="push-visual">
-            <img src="assets/push-t-study.webp" width="1280" height="960" alt="Push-T illustration with a round pusher, a T-shaped block and its outlined target pose" loading="lazy">
-            <div class="push-map" aria-hidden="true"><i class="target-t"></i><i class="moving-t"></i><i class="push-dot"></i></div>
-            <span class="visual-caption">Push-T · Planning sketch</span>
-          </div>
-          <div class="study-copy">
-          <p class="topic">World models</p>
-          <h3>LeWorldModel</h3>
-          <p>I study how a model can plan a push from pixels. In the Push-T task, a round pusher has to bring a T-shaped block into a target pose. My reproduction experiments use LeWorldModel. I also studied IRIS and Causal-JEPA with <strong>Tianzuo Wang (NJU LAMDA)</strong>.</p>
-          <a class="text-link" href="https://arxiv.org/abs/2603.19312">LeWorldModel paper</a>
-          <button class="study-replay" type="button" hidden aria-label="Replay the Push-T planning sketch">↻ Replay sketch</button>
-          </div>
-        </article>
-        <article id="rua" class="research-card">
-          <div class="card-art"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="assets/grasp-study-motion.webp"><img src="assets/grasp-study.webp" width="680" height="210" alt="" loading="lazy"></picture></div>
-          <div class="sequence grasp-sequence" aria-label="Illustrated grasp sequence: localize, close, check"><span>Localize</span><i></i><span>Close</span><i></i><span>Check grip</span></div>
-          <p class="topic">Robot-use agents (RUA)</p>
-          <h3>RoboDojo</h3>
-          <p>How can an agent tell whether a grasp worked and choose its next move? I’m interested in how robot-use agents combine visual feedback with code to solve manipulation tasks in environments such as RoboDojo.</p>
-          <a class="text-link" href="https://arxiv.org/abs/2611.01560">Robot-use agents paper</a>
-        </article>
-        <article id="agents" class="research-card">
-          <div class="card-art"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="assets/reasoning-study-motion.webp"><img src="assets/reasoning-study.webp" width="680" height="210" alt="" loading="lazy"></picture></div>
+      <article id="agents" class="study math-study">
+        <div class="math-visual">
+          <picture><source media="(prefers-reduced-motion: no-preference)" srcset="assets/reasoning-study-motion.webp"><img src="assets/reasoning-study.webp" width="680" height="210" alt="" loading="lazy"></picture>
           <div class="sequence math-sequence" aria-label="Example: solve 2x plus 6 equals 10 and verify x equals 2"><span>2x + 6 = 10</span><i></i><span>x = 2</span><i></i><span>4 + 6 = 10 ✓</span></div>
+        </div>
+        <div class="study-copy">
           <p class="topic">AI agents</p>
           <h3>MathAgent</h3>
           <p>I built a solver–verifier prototype with symbolic math tools. In my work with <strong>Lanzhe Guo (NJU LAMDA)</strong>, I evaluate how models select answers and allocate additional inference compute.</p>
           <a class="text-link" href="https://github.com/Yu-han-Shu/mathagent_demo">Explore the prototype</a>
-        </article>
+        </div>
+      </article>
+    </section>
+
+    <section id="internship" class="section record shell" aria-labelledby="internship-title">
+      <div class="section-head">
+        <h2 id="internship-title">Industry experience</h2>
+      </div>
+      <div class="record-content">
+        <img class="employer-logo" src="assets/runlan.webp" width="360" height="87" alt="Runlan Times" loading="lazy">
+        <h3 class="employer-title">Jiangsu Runlan Times New Energy Technology Co., Ltd.</h3>
+        <p class="chinese-name" lang="zh-Hans">江苏润岚时代新能源科技有限公司</p>
+        <p class="record-meta">Software &amp; Industry Data Intern, Summer 2026</p>
+        <p>I helped build an industry intelligence platform with source collection, human review, and full-text search. I also developed onboarding and request posting for a WeChat mini-program.</p>
+        <a class="partner-line" href="https://www.niit.edu.cn/04/20/c5809a66592/page.htm">
+          <img src="assets/catl.svg" width="210" height="22" alt="CATL" loading="lazy">
+          <span>Runlan provides aftermarket services for CATL’s battery business.<small lang="zh-Hans">公司业务：宁德时代新能源后市场服务</small></span>
+        </a>
       </div>
     </section>
 
-    <section id="quant" class="section shell" aria-labelledby="quant-title">
-      <h2 id="quant-title">Quantitative <em>research</em></h2>
-      <div class="project-list">
-        <article class="project-row featured-quant" id="factor-lab">
-          <div>
+    <section id="publication" class="section record shell" aria-labelledby="publication-title">
+      <div class="section-head">
+        <h2 id="publication-title">Publication</h2>
+        <img class="paper-thumbnail" src="assets/physics-reprint.webp" width="700" height="283" alt="Masthead, Chinese title and byline from the August 2024 reprint" loading="lazy">
+      </div>
+      <div class="record-content">
+        <p class="topic">Physics education, title translated from Chinese</p>
+        <h3 class="paper-title">Interdisciplinary Inquiry-Based Learning for Early Talent Development: A Case Study of Displacement–Time Relations in Uniformly Accelerated Motion</h3>
+        <p class="author-line">Xiaotao Xu <span lang="zh-Hans">许小涛</span> and <strong>Yuhan Shu <span lang="zh-Hans">束宇涵</span></strong></p>
+        <p>I used Python to model uniformly accelerated motion and visualize how displacement changes with time.</p>
+        <dl class="citations">
+          <dt>Original</dt><dd><cite>Middle School Physics <span lang="zh-Hans">（中学物理）</span></cite>, 2024, no. 11, pp. 6–8.</dd>
+          <dt>Full reprint</dt><dd>Renmin University of China, <cite>High School Education: Physics Teaching and Learning</cite>, 2024, no. 8, pp. 14–16.</dd>
+        </dl>
+        <details class="citation-details"><summary>Chinese title and library record</summary>
+          <p lang="zh-Hans">跨学科研究性学习：“拔创人才”前置培养的有效路径——以“匀变速直线运动的位移与时间的关系”为例</p>
+          <a class="text-link" href="https://www.nygz.xhedu.sh.cn/site/site3/detail/31203_cb7eeed9-cdcd-4fa7-9c17-8f0dab69eb0e.html#:~:text=%E8%B7%A8%E5%AD%A6%E7%A7%91%E7%A0%94%E7%A9%B6%E6%80%A7%E5%AD%A6%E4%B9%A0">View the public reprint index</a>
+        </details>
+      </div>
+    </section>
+
+    <section id="quant" class="section quant shell" aria-labelledby="quant-title">
+      <div class="section-head">
+        <h2 id="quant-title">Quantitative research</h2>
+        <p>Factor design, validation, and honest negative results.</p>
+      </div>
+      <div class="quant-list">
+        <article class="quant-row" id="factor-lab">
+          <div class="quant-name">
             <h3>Quant Factor Research Lab</h3>
             <div class="project-links"><a class="text-link" href="https://github.com/Yu-han-Shu/quant-factor-research-lab">Code<span class="sr-only"> for Quant Factor Research Lab</span></a><a class="text-link" href="https://github.com/Yu-han-Shu/quant-factor-research-lab/blob/main/docs/16_factor_mining_pipeline.md">Factor mining</a></div>
           </div>
           <p>A library of 131 candidate equity factors and a pipeline for mining new expressions, testing them on rolling windows, and combining signals into cost-aware portfolios. The public demo uses simulated data.</p>
           <figure class="quant-figure">
             <figcaption>Ranking sample signals</figcaption>
-            <div class="sample-ranks" aria-hidden="true">
-              <span>A</span><span>B</span><span>C</span><span>D</span>
-            </div>
+            <div class="sample-ranks" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
           </figure>
         </article>
-        <article class="project-row featured-quant" id="bigalpha">
-          <h3>BigAlpha</h3>
+        <article class="quant-row" id="bigalpha">
+          <div class="quant-name"><h3>BigAlpha</h3><p class="quant-result">Fourth, AI-track public leaderboard</p></div>
           <p>I designed and validated financial factors for the CSI 1000, aligning financial statements by announcement date. Our team, Agentic Alphas, ranked fourth on the AI-track public leaderboard at submission close.</p>
           <figure class="quant-figure">
             <figcaption>Industry- and style-adjusted Rank IC</figcaption>
@@ -190,11 +205,11 @@
             </ul>
           </figure>
         </article>
-        <article class="project-row featured-quant" id="ballotscope">
-          <h3>BallotScope</h3>
+        <article class="quant-row" id="ballotscope">
+          <div class="quant-name"><h3>BallotScope</h3><p class="quant-result">0 of 6 signals passed screening</p></div>
           <p>I tested six signals derived from election news, aligning headlines, vote counts, and market quotes by arrival time. None of the six passed the study’s screening criteria.</p>
           <figure class="quant-figure">
-            <figcaption>Arrival-time alignment · sketch</figcaption>
+            <figcaption>Arrival-time alignment, sketch</figcaption>
             <div class="event-clock" aria-label="Three example event streams aligned to one time axis">
               <span>News</span><i style="--first:15%; --second:67%"></i>
               <span>Votes</span><i style="--first:38%; --second:81%"></i>
@@ -202,12 +217,12 @@
             </div>
           </figure>
         </article>
-        <article class="project-row" id="youan-cup">
-          <h3><span lang="zh-Hans">友安杯</span> · Equity ranking</h3>
+        <article class="quant-row" id="youan-cup">
+          <div class="quant-name"><h3><span lang="zh-Hans">友安杯</span> equity ranking</h3><p class="quant-result">Rank IC 0.1228 → 0.1291</p></div>
           <p>I trained an XGBoost model to rank stocks and compared its predictions with a blend of ranks. On the competition platform, the blend increased Rank IC from 0.1228 to 0.1291.</p>
         </article>
-        <article class="project-row">
-          <h3>Huatai FinTech · Cosmos3</h3>
+        <article class="quant-row">
+          <div class="quant-name"><h3>Huatai FinTech Cosmos3</h3></div>
           <p>Compiled Chinese stock-screening queries into SQL and optimized long-window aggregates in Apache Doris.</p>
         </article>
       </div>
@@ -215,26 +230,22 @@
 
     <section id="affiliations" class="honors-band" aria-labelledby="highlights-title">
       <div class="honors-layout shell">
-        <h2 id="highlights-title">Selected honors</h2>
+        <div class="section-head"><h2 id="highlights-title">Selected honors</h2></div>
         <ul class="honors">
-          <li><div><a class="honor-title" href="#cumcm">China Undergraduate Mathematical Contest in Modeling</a><span>Jiangsu Provincial First Prize · Team, Problem B</span></div><time datetime="2026">2026</time></li>
-          <li><div><a class="honor-title" href="#bigalpha">BigAlpha</a><span>Team Agentic Alphas · Fourth on the AI-track public leaderboard at submission close</span></div><time datetime="2026">2026</time></li>
-          <li><div><strong>CCF Graphics Rising Star Summer Camp</strong><span>Selected for the August summer camp</span></div><time datetime="2026-08">2026</time></li>
+          <li><time datetime="2026">2026</time><div><a class="honor-title" href="#cumcm">China Undergraduate Mathematical Contest in Modeling</a><span>Jiangsu Provincial First Prize, team entry for Problem B</span></div></li>
+          <li><time datetime="2026">2026</time><div><a class="honor-title" href="#bigalpha">BigAlpha</a><span>Team Agentic Alphas, fourth on the AI-track public leaderboard at submission close</span></div></li>
+          <li><time datetime="2026-08">2026</time><div><strong class="honor-title">CCF Graphics Rising Star Summer Camp</strong><span>Selected for the August summer camp</span></div></li>
         </ul>
       </div>
     </section>
 
-    <section id="work" class="section shell" aria-labelledby="work-title">
-      <div class="section-heading">
+    <section id="work" class="section projects shell" aria-labelledby="work-title">
+      <div class="section-head">
         <h2 id="work-title">Side projects</h2>
-        <a class="text-link" href="https://github.com/Yu-han-Shu?tab=repositories">GitHub repositories</a>
+        <a class="text-link" href="https://github.com/Yu-han-Shu?tab=repositories">All GitHub repositories</a>
       </div>
-      <div class="project-list">
-        <article class="project-row">
-          <h3>Ubiquant GoldRush 2.0</h3>
-          <p>Developed a C++ competition strategy with weighted pathfinding and two-player target assignment. I used replay comparisons to check that latency optimizations preserved the strategy’s decisions.</p>
-        </article>
-        <article class="project-row" id="worldguard">
+      <div class="project-grid">
+        <article class="project" id="worldguard">
           <h3>WorldGuard</h3>
           <p>A team side project for testing routes and replaying failures and recoveries in a 2D navigation simulator.</p>
           <div class="project-links">
@@ -242,41 +253,41 @@
             <a class="text-link" href="https://www.bilibili.com/video/BV1dQJ66tEsV/">Demo<span class="sr-only"> of WorldGuard</span></a>
           </div>
         </article>
-        <article class="project-row">
+        <article class="project">
           <h3>RealityScan UV-to-3D</h3>
           <p>A geometry experiment mapping image coordinates into reconstructed 3D scenes and planning paths through point clouds.</p>
           <div class="project-links"><a class="text-link" href="https://github.com/Yu-han-Shu/realityscan-uv3d-navigation">Code<span class="sr-only"> for RealityScan UV-to-3D</span></a></div>
         </article>
-        <article class="project-row" id="cumcm">
-          <h3>CUMCM 2026 · Problem B</h3>
+        <article class="project">
+          <h3>Ubiquant GoldRush 2.0</h3>
+          <p>Developed a C++ competition strategy with weighted pathfinding and two-player target assignment. I used replay comparisons to check that latency optimizations preserved the strategy’s decisions.</p>
+        </article>
+        <article class="project" id="cumcm">
+          <h3>CUMCM 2026, Problem B</h3>
           <p>Our team modeled interference-source localization and search under measurement error and received a Jiangsu Provincial First Prize (<span lang="zh-Hans">江苏赛区一等奖</span>).</p>
         </article>
       </div>
-      <ul class="more-work" aria-label="More projects">
-        <li><a class="text-link" href="https://github.com/Yu-han-Shu/PA-Synera-Synergy-Auto-Arena">Synera Auto Arena</a></li>
-        <li><a class="text-link" href="https://github.com/Yu-han-Shu/new-energy-strategic-radar">New-Energy Strategic Radar</a></li>
-        <li><a class="text-link" href="https://github.com/Yu-han-Shu/njudining-agent">NJU Dining Demo</a></li>
-      </ul>
+      <p class="more-work">Also on GitHub: <a class="text-link" href="https://github.com/Yu-han-Shu/PA-Synera-Synergy-Auto-Arena">Synera Auto Arena</a>, <a class="text-link" href="https://github.com/Yu-han-Shu/new-energy-strategic-radar">New-Energy Strategic Radar</a>, and <a class="text-link" href="https://github.com/Yu-han-Shu/njudining-agent">NJU Dining Demo</a>.</p>
     </section>
 
-    <section id="contact" class="section shell" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="section-title">Contact</h2>
-      <div class="detail-layout">
-        <div>
-          <a class="contact-email" href="mailto:yuhanshu@smail.nju.edu.cn">yuhanshu@smail.nju.edu.cn</a>
-          <p>For research conversations and collaborations.</p>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="contact-inner shell">
+        <h2 id="contact-title">Let’s talk about agents that plan.</h2>
+        <p>For research conversations and collaborations, email is the fastest way to reach me.</p>
+        <a class="contact-email" href="mailto:yuhanshu@smail.nju.edu.cn">yuhanshu@smail.nju.edu.cn</a>
+        <div class="contact-more">
+          <a class="text-link" href="https://github.com/Yu-han-Shu">GitHub</a>
+          <details class="mailing-address">
+            <summary>Mailing address</summary>
+            <address>Yuhan Shu<br>P.O. Box 3605<br>Nanjing, Jiangsu 210000, China</address>
+          </details>
         </div>
-        <details class="mailing-address">
-          <summary>Mailing address</summary>
-          <address>Yuhan Shu<br>P.O. Box 3605<br>Nanjing, Jiangsu 210000, China</address>
-        </details>
       </div>
+      <footer class="footer shell">
+        <span>© 2026 Yuhan Shu, Nanjing University</span>
+        <span>Updated <time datetime="2026-12-03">December 3, 2026</time></span>
+      </footer>
     </section>
   </main>
-
-  <footer class="footer shell">
-    <span>© 2026 Yuhan Shu · Nanjing University</span>
-    <span>Updated <time datetime="2026-12-03">December 3, 2026</time></span>
-  </footer>
 </body>
 </html>

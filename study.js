@@ -260,7 +260,8 @@
   resize();
 })();
 
-// Play each entrance once. Content remains visible without scripting or animation support.
+// Figures that illustrate a process play once when they scroll into view.
+// Content remains visible without scripting or animation support.
 if ('IntersectionObserver' in window) {
   const entrances = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -268,8 +269,8 @@ if ('IntersectionObserver' in window) {
       entry.target.classList.add('in-view');
       entrances.unobserve(entry.target);
     }
-  }, {threshold: .08});
-  document.querySelectorAll('main h2, .record-content, .research-card, .project-row, .quant-figure, .honors li')
+  }, {threshold: .35});
+  document.querySelectorAll('.lead-study, .sequence, .quant-figure')
     .forEach(element => entrances.observe(element));
 }
 

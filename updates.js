@@ -1,9 +1,12 @@
-// Leave the navigation expanded for browsers without scripting.
+// Navigation: collapses on narrow screens; stays expanded without scripting.
 (() => {
-  const header = document.querySelector('.nav');
+  const siteHeader = document.querySelector('.site-header');
+  const header = siteHeader.querySelector('.nav');
   const button = header.querySelector('.menu-toggle');
   const menu = header.querySelector('nav');
+  const hero = document.querySelector('.hero');
   const narrow = matchMedia('(max-width: 46rem)');
+
   function close() {
     button.setAttribute('aria-expanded', 'false');
     menu.hidden = narrow.matches;
@@ -15,62 +18,63 @@
   button.addEventListener('click', () => {
     const open = menu.hidden;
     button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'Close' : 'Menu';
     menu.hidden = !open;
   });
   menu.addEventListener('click', event => {
     if (!narrow.matches) return;
     const link = event.target.closest('a[href^="#"]');
     close();
+    button.textContent = 'Menu';
     if (link) {
       const title = document.querySelector(link.hash)?.querySelector('h2');
-      if (title) { title.tabIndex = -1; title.focus({preventScroll: true}); }
+      if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
     }
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !menu.hidden && narrow.matches) { close(); button.focus(); }
+    if (event.key === 'Escape' && !menu.hidden && narrow.matches) { close(); button.textContent = 'Menu'; button.focus(); }
   });
   document.addEventListener('pointerdown', event => {
-    if (narrow.matches && !header.contains(event.target)) close();
+    if (narrow.matches && !header.contains(event.target)) { close(); button.textContent = 'Menu'; }
   });
   narrow.addEventListener('change', resize);
   resize();
+
+  // Light header once the dark hero has scrolled away; dark again over the contact band.
+  const contact = document.querySelector('.contact');
+  function tone() {
+    const y = siteHeader.offsetHeight / 2;
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    const contactTop = contact.getBoundingClientRect().top;
+    siteHeader.dataset.tone = (heroBottom > y || contactTop < y) ? 'dark' : 'light';
+  }
+  addEventListener('scroll', tone, { passive: true });
+  addEventListener('resize', tone);
+  tone();
+
+  // Mark the section currently in view.
+  const links = [...menu.querySelectorAll('a[href^="#"]')];
+  const sections = links.map(a => document.querySelector(a.hash)).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const a of links) {
+          if (a.hash === '#' + entry.target.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        }
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => seen.observe(s));
+  }
 })();
 
-// The HTML contains verified dates and works even when GitHub is unavailable.
+// The HTML ships verified dates; GitHub refreshes them when reachable.
 (() => {
-  const band = document.querySelector('.updates-band');
-  const items = Array.from(band.querySelectorAll('[data-repo]'));
-  const list = band.querySelector('.updates-list');
-  const controls = band.querySelector('.update-controls');
-  const toggle = controls.querySelector('[data-update="play"]');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const dateFormat = new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
-  });
-  let current = items[0];
-  let playing = !motion.matches;
-  let visible = false;
-  let hovered = false;
-  let interacted = false;
-  let timer;
-
-  function render() {
-    for (const item of items) item.hidden = item !== current;
-    toggle.textContent = playing ? 'Pause' : 'Play';
-    toggle.setAttribute('aria-label', playing ? 'Pause project updates' : 'Play project updates');
-  }
-
-  function advance(offset) {
-    const next = (items.indexOf(current) + offset + items.length) % items.length;
-    current = items[next];
-    render();
-  }
-
-  function sync() {
-    clearInterval(timer);
-    if (playing && visible && !hovered && !list.contains(document.activeElement) && !document.hidden)
-      timer = setInterval(() => advance(1), 7000);
-  }
+  const list = document.querySelector('.updates-list');
+  if (!list) return;
+  const items = [...list.querySelectorAll('[data-repo]')];
+  const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
   async function refreshItem(item) {
     try {
@@ -84,39 +88,21 @@
       const date = new Date(latest.commit.committer.date);
       if (!Number.isFinite(date.getTime())) return;
       const time = item.querySelector('time');
-      time.dateTime = date.toISOString().slice(0,10);
+      time.dateTime = date.toISOString().slice(0, 10);
       time.textContent = dateFormat.format(date);
       const subject = latest.commit.message.split(/\r?\n/)[0].trim();
       if (subject && !/^merge\b/i.test(subject)) {
         const anchor = item.querySelector('a');
-        anchor.querySelector('span').textContent = subject.length > 95 ? subject.slice(0,92) + '…' : subject;
+        const note = anchor.querySelector('.update-note');
+        note.textContent = subject;
+        note.title = subject;
         anchor.href = 'https://github.com/Yu-han-Shu/' + name + '/commit/' + latest.sha;
       }
     } catch { /* Keep the published dates when offline or rate-limited. */ }
   }
 
-  controls.addEventListener('click', event => {
-    const action = event.target.closest('button')?.dataset.update;
-    if (!action) return;
-    interacted = true;
-    if (action === 'play') { playing = !playing; hovered = false; render(); }
-    else advance(action === 'prev' ? -1 : 1);
-    sync();
-  });
-  band.addEventListener('pointerenter', event => { hovered = event.pointerType === 'mouse'; sync(); });
-  band.addEventListener('pointerleave', () => { hovered = false; sync(); });
-  band.addEventListener('focusin', sync);
-  band.addEventListener('focusout', () => queueMicrotask(sync));
-  document.addEventListener('visibilitychange', sync);
-  motion.addEventListener('change', () => { playing = !motion.matches; render(); sync(); });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(band);
-  }
-  render();
-  controls.hidden = false;
   Promise.all(items.map(refreshItem)).then(() => {
-    items.sort((a,b) => b.querySelector('time').dateTime.localeCompare(a.querySelector('time').dateTime));
-    if (!interacted && !band.matches(':hover, :focus-within')) current = items[0];
-    render();
+    items.sort((a, b) => b.querySelector('time').dateTime.localeCompare(a.querySelector('time').dateTime));
+    list.append(...items);
   });
 })();
