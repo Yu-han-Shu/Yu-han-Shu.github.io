@@ -8,6 +8,12 @@
   const buttons = [...controls.querySelectorAll('[data-phase]')];
   const playback = controls.querySelector('.playback');
   const progress = figure.querySelector('.diagram-progress');
+  const readout = figure.querySelector('.phase-readout');
+  const phaseDescriptions = [
+    'Locate the block and its target on the table.',
+    'Preview a possible path for the gripper.',
+    'Carry the block to its target, then release it.'
+  ];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = 7900;
   const add = (a, b) => a.map((v, i) => v + b[i]);
@@ -202,6 +208,12 @@
     if(phase===1) label(armPose(returning ? .52 : .48).elbow,19,-22,'Candidate pose');
     if(phase!==selected) {
       buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(phase===i)));
+      readout.querySelector('strong').textContent = buttons[phase].textContent;
+      readout.querySelector('span').textContent = phaseDescriptions[phase];
+      if (!motion.matches) readout.animate(
+        [{ opacity: .6, transform: 'translateY(3px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 300 }
+      );
       selected=phase;
     }
     progress.style.transform = 'scaleX(' + time + ')';
@@ -243,6 +255,7 @@
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.1}).observe(canvas);
   controls.hidden=false;
+  readout.hidden=false;
   figure.classList.add('is-interactive');
   resize();
 })();
@@ -259,3 +272,19 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('main h2, .record-content, .research-card, .project-row, .quant-figure, .honors li')
     .forEach(element => entrances.observe(element));
 }
+
+const pushSketch = document.querySelector('.lead-study');
+const replay = pushSketch.querySelector('.study-replay');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function showReplay() {
+  replay.hidden = reducedMotion.matches;
+}
+replay.addEventListener('click', () => {
+  pushSketch.classList.add('in-view');
+  for (const animation of pushSketch.querySelector('.push-map').getAnimations({subtree:true})) {
+    animation.currentTime = 0;
+    animation.play();
+  }
+});
+showReplay();
+reducedMotion.addEventListener('change', showReplay);
